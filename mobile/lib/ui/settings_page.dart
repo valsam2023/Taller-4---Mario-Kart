@@ -7,6 +7,9 @@ import 'theme.dart';
 import 'widgets.dart';
 
 /// Ajustes: dirección del servidor (editable) y prueba de conexión.
+/// Enlace público a la política de privacidad (también debe ponerse en App Store Connect y Play Console).
+const privacyPolicyUrl = 'https://github.com/valsam2023/Taller-4---Mario-Kart/blob/main/docs/politica-privacidad.md';
+
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key, required this.state});
   final AppState state;
@@ -91,6 +94,15 @@ class _SettingsPageState extends State<SettingsPage> {
         '• Celular real: la IP de tu computador en la red Wi-Fi, por ejemplo http://192.168.x.x:8081/.\n'
         '• Versión release: el servidor debe usar HTTPS.',
         style: TextStyle(fontSize: 15, height: 1.4),
+      ),
+      const SectionTitle('Política de privacidad'),
+      Text(
+        'Nieve Veloz no pide cuenta ni datos personales y no usa publicidad ni rastreo. Solo guarda en tu celular el piloto, '
+        'el circuito y el tiempo de cada vuelta. Si pulsas «Sincronizar», esas vueltas se envían al servidor que configuraste arriba. '
+        'Desinstalar la app borra todo lo del celular.\n\n'
+        'Política completa: $privacyPolicyUrl',
+        key: const Key('privacy_policy'),
+        style: const TextStyle(fontSize: 15, height: 1.4),
       ),
       const SectionTitle('Información'),
       Text(kReleaseMode ? 'Versión: release' : 'Versión: debug', style: const TextStyle(fontSize: 15)),

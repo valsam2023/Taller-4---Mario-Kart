@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nieve_veloz/models/catalog.dart';
 
 void main() {
+  tiendas();
   test('los 5 circuitos son jugables y cada uno tiene .json (física) y .glb (dibujo)', () {
     expect(playableTrackIds, tracks.map((t) => t.id).toSet());
     for (final t in tracks) {
@@ -38,5 +39,14 @@ void main() {
     for (final d in ['assets/game/', 'assets/game/models/', 'assets/game/tracks/']) {
       expect(y, contains(d));
     }
+  });
+}
+
+void tiendas() {
+  test('requisitos de tiendas: manifiesto de privacidad de iOS, cifrado exento y política enlazada', () {
+    expect(File('ios/Runner/PrivacyInfo.xcprivacy').readAsStringSync(), contains('NSPrivacyTracking'));
+    expect(File('ios/Runner/Info.plist').readAsStringSync(), contains('ITSAppUsesNonExemptEncryption'));
+    expect(File('lib/ui/settings_page.dart').readAsStringSync(), contains('privacyPolicyUrl'));
+    expect(File('../docs/politica-privacidad.md').existsSync(), isTrue);
   });
 }

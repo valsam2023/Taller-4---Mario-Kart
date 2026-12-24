@@ -1,0 +1,23 @@
+== App Store Compliance Guard ==
+Project. <repo>/mobile
+Rule pack. v2.6.1. Its 122 dated sources were verified between 2026-07-13 and 2026-12-24 (newest 0 days ago). The checks run against this dated snapshot, not the live guideline pages.
+Rule pack. 1 of 122 dated sources were last verified more than 60 days ago, so their rules may have changed since. Each one carries its date as verified_on in data/regulatory-deadlines.json.
+Platforms. iOS=1 Android=1 Web=1
+Frameworks. Flutter=1 ReactNative/Expo=0 Ionic/Capacitor/Cordova=0 Unity=0 MAUI=0 Tauri=0 KotlinMultiplatform=0
+
+  [MEDIUM]   APPLE-2.3-AGE-RATING-2026  Verify the 2026 age rating questionnaire
+      fix. Answer the updated age rating questions (13 plus, 16 plus, 18 plus) in App Store Connect.
+  [MEDIUM]   GOOGLE-12-TESTER-RULE  Verify the closed testing requirement
+      fix. A new personal account needs 12 testers over 14 consecutive days before production.
+
+Manual checks for this project. Not attested. The scan proves code, config and manifests only. It cannot prove a working demo account, a live backend, review notes, screenshots of this build, account deletion on a real device, privacy labels that match runtime, or an in-app purchase the reviewer can reach. Copy templates/app-review-readiness.json to the app folder and record each one.
+
+Regulatory deadline list skipped. python3 not found.
+
+Note. Single-quoted and template strings in JS and TS files were not checked for localhost or staging hosts, because node or @babel/parser was not found. Set BABEL_PARSER_DIR or run npm i -g @babel/parser to check them.
+Summary. critical=0 high=0 medium=2
+Coverage. complete ios=1 android=1 web=1
+Scan time. 23s
+Reference. docs/ in the app-store-compliance repo, and data/rejection-patterns.json
+
+CLEAR. 0 critical risks in the code scan. Read any [HIGH] and [MEDIUM] lines above, then walk docs/PRE-SUBMISSION-CHECKLIST.md for the account and listing checks a scan cannot see.
