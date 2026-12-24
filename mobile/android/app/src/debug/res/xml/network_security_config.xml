@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SOLO DEBUG (reemplaza al de main): permite HTTP a 10.0.2.2 (emulador) o a la IP local
+     del computador (celular de pruebas). No se incluye en el APK release. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true"/>
+</network-security-config>

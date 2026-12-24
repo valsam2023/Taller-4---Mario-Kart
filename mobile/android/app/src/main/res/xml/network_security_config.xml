@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RELEASE: todo el tráfico debe ser HTTPS. El HTTP sin cifrar solo se permite hacia
+     127.0.0.1 / localhost (por si el juego se sirve desde el propio celular).
+     El backend de verdad exige HTTPS. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false"/>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>
