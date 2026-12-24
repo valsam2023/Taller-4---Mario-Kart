@@ -59,3 +59,6 @@ Cada decisión con su porqué. Si alguna te parece mal, se cambia.
 | 53 | Se dejó fuera el "cruce de pista" del Pueblo y las "pendientes" de la Cumbre: la pista es plana y no se cruza consigo misma. | El progreso por checkpoints y la física 2D dependen de eso; evita atajos. |
 | 54 | El contador de fps solo se muestra en debug. | No es parte del juego final. |
 | 55 | El aviso "no responde" apareció solo con el APK debug (telemetría 20 msg/s) al pulsar atrás. Se repitió 5 veces con el APK release: sin ANR. | Ver `scripts/emulador/abrir_carrera_n_veces.sh`. |
+| 56 | Icono (adaptable) y pantalla de inicio: render del trineo de Luna hecho en Blender (`crear_icono.py`), fondo azul noche `#1C3A66`. También los iconos de iOS (iOS no se compiló). | Pedido de la fase 7. |
+| 57 | Release y HTTPS: el release solo habla HTTP con `127.0.0.1`; para la demo se usa `adb reverse tcp:8081 tcp:8081` y la URL `http://127.0.0.1:8081/`. Un servidor público necesita un proxy HTTPS con certificado real (no se despliega aquí). | No se puede tener un certificado confiable en el emulador sin instalar una CA. |
+| 58 | `API_PORT` por defecto del `.env.example` pasó a 8081 (igual que la URL por defecto de la app). | Coherencia entre servidor y app. |
