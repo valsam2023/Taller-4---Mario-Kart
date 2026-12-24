@@ -1,1 +1,5 @@
 .claude/skills/
+
+# Backend
+target/
+.env

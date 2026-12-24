@@ -17,3 +17,6 @@ Cada decisión con su porqué. Si alguna te parece mal, se cambia.
 | 11 | Defensa doble: la regla `lap_ms > 40000` está en la capa de negocio y también como `CHECK` en la tabla. | La regla vive en negocio; el CHECK solo protege si alguien escribe a la base a mano. |
 | 12 | El backend en Docker habla HTTP en `localhost`; HTTPS se agrega con un proxy inverso al preparar el release (fase 7). | TLS es de despliegue, no de reglas. Se documenta en la fase 7. |
 | 13 | El `.env` real se genera en local con una contraseña aleatoria y está en `.gitignore`; solo se sube `.env.example`. | No subir secretos. |
+| 14 | En esta computadora el puerto 8080 lo usa un servicio de Oracle (`TNSLSNR`, no del proyecto), así que el `.env` local usa `API_PORT=8081`. El `.env.example` conserva 8080. | No se cierra lo que ya ocupa un puerto. La app móvil usará `http://10.0.2.2:8081` en el emulador. |
+| 15 | `server_updated_at` usa `clock_timestamp()` de PostgreSQL (hora real de cada inserción), no `now()`. | `now()` es la hora de inicio de la transacción; `clock_timestamp()` da un orden más fiel para el desempate. |
+| 16 | PostgreSQL solo se publica en `127.0.0.1`; el contenedor de la API corre sin privilegios (usuario `appuser`). | Menos superficie de ataque en la computadora del estudiante. |

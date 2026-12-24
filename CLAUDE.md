@@ -37,7 +37,7 @@
 8. app-store-compliance sobre mobile/ (sin instalar su hook), corregir críticos, documentar
 
 ## Estado actual
-- Paso 0: hecho y aprobado. Fase 1 (plan): hecha. Fase 2 (backend): en curso.
-- Fases 3–8: sin empezar.
-- Pendiente: nombre y tema del juego; arrancar emulador Pixel_9 antes de la fase 4; primer commit.
-- Puertos 8080 y 5432 libres. Docs previos: docs/instalacion.md.
+- Paso 0 y fase 1 (plan): hechos. Fase 2 (backend): HECHA el 2026-12-24 (27 pruebas cargo test OK; Docker probado con scripts/probar-api.ps1 y probar-reinicio.ps1). Esperando aprobación para la fase 3.
+- Fases 3–8: sin empezar. Siguiente: fase 3 (trineo base en Blender).
+- Backend local: `cd backend; docker compose up --build -d` (API en http://localhost:8081 porque 8080 lo usa Oracle TNSLSNR; el .env real no se sube). Pruebas: `cargo test` y `.\scripts\probar-api.ps1`.
+- Pendiente: arrancar emulador Pixel_9 antes de la fase 4; HTTPS por proxy en la fase 7.
