@@ -8,6 +8,23 @@ Juego 3D de carreras de trineos (estilo karts) con nieve y Navidad. Tiene 6 pilo
 
 Los 6 competidores vistos por detrás: ![competidores](docs/capturas-fase6/competidores_atras.png)
 
+## ✅ Validación de tiendas (app-store-compliance)
+Se validó `mobile/` con [mjmirza/app-store-compliance](https://github.com/mjmirza/app-store-compliance) v2.6.1, ejecutando su guard a mano (**sin instalar su hook**). Informe completo: **[VALIDACION.md](VALIDACION.md)**.
+
+| | Críticos | Altos | Medios | Veredicto | Salida real |
+|---|---|---|---|---|---|
+| **Antes** | 1 | 5 | 2 | BLOCKED | [antes.txt](docs/salidas-compliance/antes.txt) |
+| **Después** | **0** | **0** | 2 (revisión manual) | **CLEAR** | [despues.txt](docs/salidas-compliance/despues.txt) |
+
+Qué se corrigió: manifiesto de privacidad de iOS (`PrivacyInfo.xcprivacy`, el crítico), cifrado exento en `Info.plist`, R8 activado en el release de Android y política de privacidad ([docs/politica-privacidad.md](docs/politica-privacidad.md)) enlazada dentro de Ajustes.
+
+Para repetirla:
+```powershell
+git clone https://github.com/mjmirza/app-store-compliance $env:TEMP\asc
+bash $env:TEMP/asc/agent-os/hooks/app-store-compliance-guard.sh "$(pwd)/mobile"
+```
+> Honestidad: esto **no garantiza** que Apple o Google aprueben la app (el revisor humano comprueba más), e **iOS no se compiló** (hace falta un Mac con Xcode). Lo pendiente para cada tienda está en [VALIDACION.md](VALIDACION.md).
+
 ## Qué contiene
 | Carpeta | Qué es |
 |---|---|
@@ -17,7 +34,7 @@ Los 6 competidores vistos por detrás: ![competidores](docs/capturas-fase6/compe
 | `docs/` | Plan, decisiones, guion de la demo, validación de tiendas, capturas. |
 | `scripts/` | Demostración de la API y herramientas de prueba con toques reales en el emulador. |
 
-Más detalle: [arquitectura.md](arquitectura.md) · [docs/guion-demo.md](docs/guion-demo.md) · [docs/validacion-tiendas.md](docs/validacion-tiendas.md) · [docs/decisiones.md](docs/decisiones.md)
+Más detalle: [arquitectura.md](arquitectura.md) · [docs/guion-demo.md](docs/guion-demo.md) · [VALIDACION.md](VALIDACION.md) · [docs/decisiones.md](docs/decisiones.md)
 
 ## Instalación desde cero (Windows 11, PowerShell)
 Necesitas: Git, Docker Desktop, Flutter 3.50 (con Android SDK y un emulador o un celular con depuración USB), Node.js 22, Rust (solo si quieres correr `cargo test` sin Docker). Blender 5.3 solo si quieres regenerar los modelos.

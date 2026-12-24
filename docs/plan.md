@@ -14,7 +14,7 @@ Taller-4---Mario-Kart/
 │   ├── decisiones.md          # decisiones menores y su porqué
 │   ├── instalacion.md
 │   ├── guion-demo.md          # fase 7
-│   └── validacion-tiendas.md  # fase 8
+│   └── (VALIDACION.md va en la raíz)  # fase 8
 ├── backend/                   # Rust (fase 2)
 │   ├── Cargo.toml  Dockerfile  docker-compose.yml  .env.example
 │   ├── migrations/            # SQL de PostgreSQL

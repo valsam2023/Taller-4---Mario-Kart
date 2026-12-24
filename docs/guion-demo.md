@@ -41,4 +41,4 @@ Invoke-RestMethod "http://localhost:8081/leaderboard?track_id=bosque_de_abetos" 
 ```
 
 ## Verificado
-Ver `docs/validacion-tiendas.md` y la sección final de `CLAUDE.md` para fechas y resultados de la ejecución real.
+Ver `VALIDACION.md` y la sección final de `CLAUDE.md` para fechas y resultados de la ejecución real.
