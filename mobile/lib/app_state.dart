@@ -2,6 +2,7 @@
 // Las pantallas LEEN de SQLite a través de aquí y nunca esperan a la red.
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data/lap_store.dart';
@@ -21,6 +22,9 @@ class BoardData {
   final int pendingCount; // vueltas de este circuito que el servidor aún no confirmó
 }
 
+/// Cómo se abre la carrera (en las pruebas se reemplaza por una falsa, sin WebView).
+typedef RaceLauncher = Future<void> Function(BuildContext context, AppState state);
+
 class AppState extends ChangeNotifier {
   AppState({required this.store, required this.prefs, required this.release, LapApi? api, SyncService? sync}) {
     pilotId = prefs.getString('pilot_id') ?? pilots.first.id;
@@ -35,6 +39,9 @@ class AppState extends ChangeNotifier {
   final bool release;
   late final LapApi api;
   late final SyncService _sync;
+
+  /// Si es null se usa la pantalla real con el juego 3D.
+  RaceLauncher? raceLauncher;
 
   late String pilotId;
   late String trackId;
@@ -63,6 +70,16 @@ class AppState extends ChangeNotifier {
     revision++;
     notifyListeners();
     return lap;
+  }
+
+  /// Mejor tiempo de este piloto en este circuito entre las vueltas NO rechazadas (null si no hay).
+  Future<int?> bestLapMs(String pilot, String track) async {
+    int? best;
+    for (final l in await store.allLaps(trackId: track)) {
+      if (l.pilotId != pilot || l.syncStatus == SyncStatus.rejected) continue;
+      if (best == null || l.lapMs < best) best = l.lapMs;
+    }
+    return best;
   }
 
   Future<List<Lap>> loadLaps() => store.allLaps();

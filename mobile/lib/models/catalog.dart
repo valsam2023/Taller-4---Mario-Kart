@@ -49,3 +49,6 @@ PilotInfo pilotById(String id) =>
 
 TrackInfo trackById(String id) =>
     tracks.firstWhere((t) => t.id == id, orElse: () => TrackInfo(id, id, '', '', '', 1));
+
+/// Circuitos que ya tienen modelo 3D y se pueden correr (los demás llegan en la fase 6).
+const playableTrackIds = {'colina_nevada'};

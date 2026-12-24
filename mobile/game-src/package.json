@@ -1,0 +1,13 @@
+{
+  "name": "nieve-veloz-juego",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Juego 3D de Nieve Veloz (Three.js). Se empaqueta en ../assets/game/game.js",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=chrome80 --outfile=../assets/game/game.js",
+    "test": "node --test test/physics.test.mjs"
+  },
+  "dependencies": { "three": "^0.170.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

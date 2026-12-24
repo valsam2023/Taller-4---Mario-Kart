@@ -107,6 +107,68 @@ void main() {
     await finish(tester);
   });
 
+  testWidgets('"Iniciar / Registrar vuelta" abre la carrera; al terminar queda pending; salir a mitad no guarda', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    late AppState state;
+    await tester.runAsync(() async {
+      final (_, store) = await memoryStore();
+      state = AppState(store: store, prefs: prefs, release: false, api: FakeServer());
+    });
+    final opened = <String>[];
+    var finishRace = true;
+    state.raceLauncher = (context, st) async {
+      opened.add('${st.pilotId}/${st.trackId}');
+      if (finishRace) await st.recordLap(67097); // la carrera real guarda sola al cruzar la meta
+    };
+    await tester.binding.setSurfaceSize(const Size(420, 1000));
+    await tester.pumpWidget(NieveVelozApp(state: state));
+    await tester.pump();
+
+    // 1) carrera completa: se abre con el piloto/circuito elegidos y la vuelta queda 'pending'
+    final start = find.byKey(const Key('start_register'));
+    await scrollTo(tester, start);
+    await tester.runAsync(() async {
+      await tester.tap(start);
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await tester.pump();
+    expect(opened, ['luna/colina_nevada']);
+    var laps = await tester.runAsync(() => state.store.allLaps());
+    expect(laps, hasLength(1));
+    expect(laps!.single.syncStatus.name, 'pending');
+    expect(laps.single.lapMs, 67097);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.textContaining('1 vuelta pendiente'), findsOneWidget);
+
+    // 2) salir a mitad de carrera: no se guarda nada nuevo
+    finishRace = false;
+    await tester.runAsync(() async {
+      await tester.tap(start);
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await tester.pump();
+    expect(opened, hasLength(2));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300))); // termina de consultar SQLite
+    await tester.pump();
+    laps = await tester.runAsync(() => state.store.allLaps());
+    expect(laps, hasLength(1), reason: 'salir sin cruzar la meta no guarda nada');
+
+    // 3) un circuito sin modelo 3D todavía: avisa y NO abre la carrera
+    ScaffoldMessenger.of(tester.element(find.byType(Scaffold).first)).clearSnackBars(); // el aviso anterior tapaba el botón
+    state.selectTrack('lago_helado');
+    await tester.pump(const Duration(milliseconds: 500));
+    await scrollTo(tester, start);
+    await tester.ensureVisible(start);
+    await tester.pump();
+    await tester.tap(start);
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(seconds: 1)); // sale el aviso anterior y entra el nuevo
+    expect(opened, hasLength(2));
+    expect(find.textContaining('fase 6'), findsOneWidget);
+    await finish(tester);
+  });
+
   testWidgets('Ajustes: URL editable, validación y restablecer', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();

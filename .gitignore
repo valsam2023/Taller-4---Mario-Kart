@@ -3,3 +3,10 @@
 # Backend
 target/
 .env
+
+# Juego web (Node)
+mobile/game-src/node_modules/
+scripts/emulador/venv/
+scripts/emulador/gen/
+scripts/emulador/__pycache__/
+*.blend1
