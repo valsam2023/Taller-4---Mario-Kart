@@ -81,7 +81,7 @@ class _RaceScreenState extends State<RaceScreen> {
         'details': _hex(widget.pilot.details),
         'suit': _hex(suit),
         if (_session.bestMs != null) 'best': '${_session.bestMs}',
-        'fps': '1',
+        if (kDebugMode) 'fps': '1',   // el contador de fps solo se ve en debug
         if (_telemetry) 'tel': '1',
         if (kDebugMode && _extraQuery.isNotEmpty) ...{for (final kv in _extraQuery.split(',')) if (kv.contains('=')) kv.split('=')[0]: kv.split('=')[1]},
       });

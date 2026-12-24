@@ -42,8 +42,27 @@ scene.background = new THREE.Color(SKY);
 scene.fog = new THREE.Fog(SKY, 260, 980);
 const emptyScene = new THREE.Scene(); emptyScene.background = new THREE.Color(0x335577);
 const camera = new THREE.PerspectiveCamera(64, 1, 0.3, 1600);
-scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xB5CCE0, 1.55));
+const hemi = new THREE.HemisphereLight(0xFFFFFF, 0xB5CCE0, 1.55); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xFFF4DD, 1.9); sun.position.set(-0.45, 0.85, 0.55); scene.add(sun);
+let stars = null;
+
+/** Luz y colores propios de cada circuito (vienen en el JSON de la pista; Colina Nevada usa los de arriba). */
+function applyTheme(th) {
+  if (!th) return;
+  scene.background = new THREE.Color(th.sky); scene.fog = new THREE.Fog(th.fog, th.fog_near, th.fog_far);
+  hemi.color.set(th.hemi_sky); hemi.groundColor.set(th.hemi_ground); hemi.intensity = th.hemi;
+  sun.color.set(th.sun); sun.intensity = th.sun_i; sun.position.set(...th.sun_pos);
+  if (th.stars) {
+    const N = 420, pos = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const a = Math.random() * Math.PI * 2, e = Math.acos(1 - Math.random() * 0.92);   // solo hemisferio de arriba
+      pos[i * 3] = Math.sin(e) * Math.cos(a) * 1200; pos[i * 3 + 1] = Math.cos(e) * 1200; pos[i * 3 + 2] = Math.sin(e) * Math.sin(a) * 1200;
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    stars = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xFFFFFF, size: 3.2, sizeAttenuation: false, fog: false, depthWrite: false }));
+    stars.frustumCulled = false; scene.add(stars);
+  }
+}
 
 function resize() {
   const w = innerWidth, h = innerHeight;
@@ -59,6 +78,7 @@ function lighten(root) {
     const m = o.material;
     const n = new THREE.MeshLambertMaterial({ color: m.color, emissive: m.emissive || new THREE.Color(0), emissiveIntensity: m.emissiveIntensity ?? 1 });
     n.name = m.name; o.material = n; o.matrixAutoUpdate = false; o.updateMatrix();
+    if (n.name.startsWith('Aurora')) { n.fog = false; n.side = THREE.DoubleSide; n.transparent = true; n.opacity = 0.62; n.depthWrite = false; o.renderOrder = -1; }   // cortinas de luz del cielo
   });
 }
 
@@ -193,6 +213,7 @@ function frame(tms) {
   const fovT = 62 + Math.min(1, s.speed / 30) * 15; cam.fov += (fovT - cam.fov) * Math.min(1, dt * 3);
   if (Math.abs(camera.fov - cam.fov) > 0.05) { camera.fov = cam.fov; camera.updateProjectionMatrix(); }
   updateFlakes(dt, camera.position.x, camera.position.z);
+  if (stars) stars.position.copy(camera.position);
   updateHud(tms);
   const r0 = performance.now();
   renderer.render(CFG.empty ? emptyScene : scene, camera);
@@ -225,12 +246,14 @@ async function init() {
     const [trackData, trackGltf, sledGltf] = await Promise.all([
       fetch(`tracks/${CFG.track}.json`).then((r) => { if (!r.ok) throw new Error('pista ' + r.status); return r.json(); }),
       loader.loadAsync(`models/${CFG.track}.glb`),
-      loader.loadAsync('models/trineo_base.glb'),
+      // cada competidor tiene su propio trineo (colores y silueta dentro del .glb); si falta, se usa el base recoloreado
+      loader.loadAsync(`models/trineo_${CFG.pilot}.glb`).catch(() => loader.loadAsync('models/trineo_base.glb').then((g) => { g.recolor = true; return g; })),
     ]);
     track = new Track(trackData);
+    applyTheme(track.theme);
     lighten(trackGltf.scene); scene.add(trackGltf.scene);
     sledGroup = new THREE.Group(); sledPivot = new THREE.Group();
-    lighten(sledGltf.scene); recolorSled(sledGltf.scene); sledPivot.add(sledGltf.scene); sledGroup.add(sledPivot); scene.add(sledGroup);
+    lighten(sledGltf.scene); if (sledGltf.recolor) recolorSled(sledGltf.scene); sledPivot.add(sledGltf.scene); sledGroup.add(sledPivot); scene.add(sledGroup);
     shadow = new THREE.Mesh(new THREE.CircleGeometry(1.5, 14), new THREE.MeshBasicMaterial({ color: 0x1B2A44, transparent: true, opacity: 0.28, depthWrite: false }));
     shadow.rotation.x = -Math.PI / 2; shadow.scale.set(0.85, 1.5, 1); scene.add(shadow);
     flakes = makeFlakes(); scene.add(flakes);

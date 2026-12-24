@@ -6,7 +6,7 @@
   "description": "Juego 3D de Nieve Veloz (Three.js). Se empaqueta en ../assets/game/game.js",
   "scripts": {
     "build": "esbuild src/main.js --bundle --minify --format=iife --target=chrome80 --outfile=../assets/game/game.js",
-    "test": "node --test test/physics.test.mjs"
+    "test": "node --test test/physics.test.mjs test/circuitos.test.mjs"
   },
   "dependencies": { "three": "^0.170.0" },
   "devDependencies": { "esbuild": "^0.25.0" }

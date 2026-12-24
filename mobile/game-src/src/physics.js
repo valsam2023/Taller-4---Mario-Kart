@@ -49,6 +49,16 @@ export class Track {
     this.total = this.cum[this.n];
     this.start = data.start;
     this.gates = data.checkpoints;
+    this.gripScale = data.grip_scale ?? 1;        // <1 = toda la pista resbala más (Lago Helado)
+    this.ice = data.ice || [];                    // parches de hielo: {from, to, grip} en metros desde la meta
+    this.theme = data.theme || null;              // colores y luz (solo los usa el dibujo)
+  }
+
+  /** Multiplicador de agarre sobre la pista en el punto s (1 = normal, menor = más hielo). */
+  gripAt(s) {
+    let g = this.gripScale;
+    for (const z of this.ice) if (s >= z.from && s <= z.to) { g = Math.min(g, z.grip); break; }
+    return g;
   }
 
   /** Punto más cercano de la línea central. `hint` = segmento anterior (búsqueda local rápida). */
@@ -147,7 +157,7 @@ export class Sled {
     }
     if (vf > cap) vf = Math.max(cap, vf - T.offDrag * dt);   // fuera de pista: la nieve blanda frena
     // --- hielo: la velocidad lateral se apaga despacio
-    const grip = !this.onTrack ? T.gripOff : brk > 0 && Math.abs(steer) > 0.2 ? T.gripBrake : T.grip;
+    const grip = !this.onTrack ? T.gripOff : (brk > 0 && Math.abs(steer) > 0.2 ? T.gripBrake : T.grip) * this.track.gripAt(this.s);
     vl *= Math.exp(-grip * dt);
     this.slip = vl;
     this.vx = fx * vf + lx * vl; this.vz = fz * vf + lz * vl;

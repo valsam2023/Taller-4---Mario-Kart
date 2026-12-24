@@ -8,7 +8,7 @@ import emutouch
 import os, pathlib
 ADB = os.environ.get("ADB", "adb")  # por defecto, el adb del PATH
 REPO = pathlib.Path(__file__).resolve().parents[2]
-TRACK = str(REPO / "mobile" / "assets" / "game" / "tracks" / "colina_nevada.json")
+TRACK = str(REPO / "mobile" / "assets" / "game" / "tracks" / (os.environ.get("TRACK_ID", "colina_nevada") + ".json"))   # TRACK_ID=lago_helado ...
 CORNER = float(sys.argv[1]) if len(sys.argv) > 1 else 20.0
 ROT = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 

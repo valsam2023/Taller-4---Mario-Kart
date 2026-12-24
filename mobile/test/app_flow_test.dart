@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nieve_veloz/app_state.dart';
 import 'package:nieve_veloz/main.dart';
+import 'package:nieve_veloz/models/catalog.dart';
 import 'package:nieve_veloz/sync/sync_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -128,6 +129,8 @@ void main() {
     // 1) carrera completa: se abre con el piloto/circuito elegidos y la vuelta queda 'pending'
     final start = find.byKey(const Key('start_register'));
     await scrollTo(tester, start);
+    await tester.ensureVisible(start);
+    await tester.pump();
     await tester.runAsync(() async {
       await tester.tap(start);
       await Future<void>.delayed(const Duration(milliseconds: 300));
@@ -154,18 +157,22 @@ void main() {
     laps = await tester.runAsync(() => state.store.allLaps());
     expect(laps, hasLength(1), reason: 'salir sin cruzar la meta no guarda nada');
 
-    // 3) un circuito sin modelo 3D todavía: avisa y NO abre la carrera
-    ScaffoldMessenger.of(tester.element(find.byType(Scaffold).first)).clearSnackBars(); // el aviso anterior tapaba el botón
-    state.selectTrack('lago_helado');
-    await tester.pump(const Duration(milliseconds: 500));
-    await scrollTo(tester, start);
-    await tester.ensureVisible(start);
-    await tester.pump();
-    await tester.tap(start);
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.pump(const Duration(seconds: 1)); // sale el aviso anterior y entra el nuevo
-    expect(opened, hasLength(2));
-    expect(find.textContaining('fase 6'), findsOneWidget);
+    // 3) los cinco circuitos se pueden correr: cada uno abre la carrera con su propio id
+    for (final t in tracks) {
+      ScaffoldMessenger.of(tester.element(find.byType(Scaffold).first)).clearSnackBars();
+      state.selectTrack(t.id);
+      await tester.pump(const Duration(milliseconds: 500));
+      await scrollTo(tester, start);
+      await tester.ensureVisible(start);
+      await tester.pump();
+      await tester.runAsync(() async {
+        await tester.tap(start);
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      });
+      await tester.pump();
+      expect(opened.last, 'luna/${t.id}');
+    }
+    expect(opened, hasLength(2 + tracks.length));
     await finish(tester);
   });
 
