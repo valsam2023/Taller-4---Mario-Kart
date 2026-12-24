@@ -38,6 +38,6 @@
 
 ## Estado actual
 - Paso 0 y fase 1 (plan): hechos. Fase 2 (backend): HECHA el 2026-12-24 (27 pruebas cargo test OK; Docker probado con scripts/probar-api.ps1 y probar-reinicio.ps1). Esperando aprobación para la fase 3.
-- Fases 3–8: sin empezar. Siguiente: fase 3 (trineo base en Blender).
+- Fase 3 (trineo base): HECHA y aprobada. Trineo v2 mejorado (2504 tris, 5 materiales, grupos Trineo y Piloto): assets-src/trineo_base.blend y mobile/assets/game/models/trineo_base.glb; capturas en docs/capturas-fase3/. Fase 4: en curso.
 - Backend local: `cd backend; docker compose up --build -d` (API en http://localhost:8081 porque 8080 lo usa Oracle TNSLSNR; el .env real no se sube). Pruebas: `cargo test` y `.\scripts\probar-api.ps1`.
-- Pendiente: arrancar emulador Pixel_9 antes de la fase 4; HTTPS por proxy en la fase 7.
+- Pendiente: arrancar emulador Pixel_9 antes de la fase 4; en mobile/android/app/build.gradle.kts usar ndkVersion = "30.0.16248370" (ver decisión 17); HTTPS por proxy en la fase 7.
