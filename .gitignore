@@ -10,3 +10,5 @@ scripts/emulador/venv/
 scripts/emulador/gen/
 scripts/emulador/__pycache__/
 *.blend1
+__pycache__/
+*.pyc
