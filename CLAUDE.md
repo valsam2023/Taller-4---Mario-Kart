@@ -37,7 +37,7 @@
 8. app-store-compliance sobre mobile/ (sin instalar su hook), corregir críticos, documentar
 
 ## Estado actual
-- **Paso 0 (verificación del equipo): hecho el 2026-12-24, esperando aprobación.** Aún sin commits en el repo.
-- Fases 1–8: sin empezar.
+- Paso 0: hecho y aprobado. Fase 1 (plan): hecha. Fase 2 (backend): en curso.
+- Fases 3–8: sin empezar.
 - Pendiente: nombre y tema del juego; arrancar emulador Pixel_9 antes de la fase 4; primer commit.
 - Puertos 8080 y 5432 libres. Docs previos: docs/instalacion.md.
